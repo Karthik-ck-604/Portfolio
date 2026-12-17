@@ -22,7 +22,7 @@ export const GitHub: React.FC = () => {
         <SectionHeading
           eyebrow="Open Source"
           title="GitHub repositories & codebases"
-          subtitle="Explore pinned repositories, open-source work, and project metrics on my profile."
+          subtitle="Pinned repositories and open-source work."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mt-16 md:mt-24">

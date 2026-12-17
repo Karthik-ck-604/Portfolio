@@ -115,14 +115,14 @@ export const DocumentViewerModal: React.FC<DocumentViewerModalProps> = ({
                 <rect x="10" y="55" width="80" height="40" rx="5" fill="#f3f4f6" stroke="#2a2a2a" strokeWidth="1.5" />
                 <text x="50" y="80" textAnchor="middle" fontSize="10" fontFamily="sans-serif" fill="#2a2a2a" fontWeight="bold">Eye Sensor</text>
 
-                <path d="M 90 75 L 140 75" stroke="#dc2626" strokeWidth="2" markerEnd="url(#arrow)" />
+                <path d="M 90 75 L 140 75" stroke="#DC2626" strokeWidth="2" markerEnd="url(#arrow)" />
 
                 <rect x="150" y="45" width="100" height="60" rx="5" fill="#f3f4f6" stroke="#2a2a2a" strokeWidth="1.5" />
                 <text x="200" y="75" textAnchor="middle" fontSize="10" fontFamily="sans-serif" fill="#2a2a2a" fontWeight="bold">IoT Controller</text>
                 <text x="200" y="90" textAnchor="middle" fontSize="8" fontFamily="sans-serif" fill="#a8a8a8">(Drowsiness logic)</text>
 
-                <path d="M 250 60 L 320 40" stroke="#dc2626" strokeWidth="1.5" />
-                <path d="M 250 90 L 320 110" stroke="#dc2626" strokeWidth="1.5" />
+                <path d="M 250 60 L 320 40" stroke="#DC2626" strokeWidth="1.5" />
+                <path d="M 250 90 L 320 110" stroke="#DC2626" strokeWidth="1.5" />
 
                 <rect x="330" y="20" width="100" height="40" rx="5" fill="#f3f4f6" stroke="#2a2a2a" strokeWidth="1.5" />
                 <text x="380" y="45" textAnchor="middle" fontSize="10" fontFamily="sans-serif" fill="#2a2a2a" fontWeight="bold">Warning Alarm</text>
@@ -270,7 +270,7 @@ export const DocumentViewerModal: React.FC<DocumentViewerModalProps> = ({
                 {/* Close modal */}
                 <button
                   onClick={onClose}
-                  className="w-9 h-9 border border-[#2A2A2A] hover:border-[#DC2626] rounded-full flex items-center justify-center text-[#A8A8A8] hover:text-[#F8F8F8] hover:bg-[rgba(220,38,38,0.05)] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] cursor-pointer"
+                  className="w-9 h-9 border border-[#2A2A2A] hover:border-[#DC2626] rounded-full flex items-center justify-center text-[#A8A8A8] hover:text-[#F8F8F8] hover:bg-[rgba(220,38,38,0.06)] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EF4444] cursor-pointer"
                   aria-label="Close viewer modal"
                 >
                   <X className="w-4 h-4" />

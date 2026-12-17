@@ -57,21 +57,21 @@ export const Button = React.forwardRef<any, ButtonProps>(
 
     const variantStyles = {
       primary:
-        "bg-[#DC2626] hover:bg-[#EF4444] text-[#F8F8F8] border border-[#DC2626] shadow-[0_0_20px_rgba(220,38,38,0.2)] hover:shadow-[0_0_30px_rgba(220,38,38,0.4)] hover:-translate-y-0.5",
+        "bg-[#DC2626] hover:bg-[#EF4444] text-[#F8F8F8] border border-[#DC2626] shadow-[0_2px_14px_rgba(220,38,38,0.18)] hover:shadow-[0_4px_20px_rgba(239,68,68,0.28)] hover:-translate-y-0.5",
       secondary:
-        "border border-[#2A2A2A] bg-transparent text-[#F8F8F8] hover:border-[#DC2626] hover:bg-[rgba(220,38,38,0.05)]",
+        "border border-[#2A2A2A] bg-[#0F0F0F]/70 text-[#F8F8F8] hover:border-[#DC2626]/70 hover:text-[#EF4444] hover:bg-[rgba(220,38,38,0.06)]",
       ghost:
         "bg-transparent text-[#A8A8A8] hover:text-[#F8F8F8] hover:bg-[rgba(255,255,255,0.05)]",
     };
 
     const sizeStyles = {
-      sm: "min-h-11 h-11 px-4 text-xs sm:text-sm font-semibold rounded-full",
-      md: "min-h-12 h-12 px-6 text-sm font-semibold rounded-full",
-      lg: "min-h-14 h-14 px-8 text-base font-semibold rounded-full",
+      sm: "min-h-10 h-10 px-4 text-xs sm:text-sm font-semibold rounded-lg",
+      md: "min-h-11 h-11 px-5 text-sm font-semibold rounded-lg",
+      lg: "min-h-12 h-12 px-7 text-base font-semibold rounded-lg",
     };
 
     const baseStyles =
-      "inline-flex items-center justify-center gap-2 select-none outline-none transition-all duration-300 font-sans tracking-wide cursor-pointer focus-visible:ring-2 focus-visible:ring-[#DC2626] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] disabled:opacity-50 disabled:cursor-not-allowed";
+      "inline-flex items-center justify-center gap-2 select-none outline-none transition-all duration-200 font-sans tracking-wide cursor-pointer focus-visible:ring-2 focus-visible:ring-[#EF4444] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] disabled:opacity-50 disabled:cursor-not-allowed";
 
     const content = (
       <>

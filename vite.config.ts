@@ -8,6 +8,15 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  server: {
+    host: true,
+    port: 5174,
+    strictPort: true,
+    watch: {
+      usePolling: true,
+      interval: 300,
+    },
+  },
   resolve: {
     alias: {
       '@': '/src',

@@ -13,15 +13,15 @@ export const AdditionalCertifications: React.FC = () => {
   return (
     <section
       id="additional-certifications"
-      className="relative py-16 sm:py-20 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 bg-[#050505] overflow-hidden"
+      className="relative py-16 sm:py-20 px-4 sm:px-6 md:px-12 lg:px-16 bg-[#0F0F0F] overflow-hidden"
     >
-      <div className="relative w-full max-w-7xl mx-auto z-10">
+      <div className="relative container-shell z-10">
         
         {/* Section Header */}
         <SectionHeading
           eyebrow="Courses & Learning"
-          title="Additional certifications & technical learning"
-          subtitle="Supporting certifications, university workshop participations, and programming assessment achievements."
+          title="Additional certifications & learning"
+          subtitle="Workshops, technical courses, and coding assessments."
         />
 
         {/* Compact Grid */}
@@ -39,14 +39,14 @@ export const AdditionalCertifications: React.FC = () => {
                 borderAccentOnHover={true}
                 translateOnHover={true}
                 onClick={() => setSelectedDoc({ url: cert.credentialUrl, title: cert.name })}
-                className="p-5 h-full flex flex-col justify-between bg-[#161616]/40 hover:bg-[#161616]/80 cursor-pointer border border-[#2A2A2A]/60"
+                className="p-5 h-full flex flex-col justify-between bg-[#161616]/70 hover:bg-[#161616] cursor-pointer border border-[#2A2A2A]"
                 data-cursor="pointer"
               >
                 <div className="flex flex-col gap-3">
                   {/* Category & Header */}
                   <div className="flex items-center justify-between text-[10px] font-mono text-[#A8A8A8] select-none">
                     <div className="flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5 text-[#DC2626]" />
+                      <BookOpen className="w-3.5 h-3.5 text-[#EF4444]" />
                       <span>{cert.provider}</span>
                     </div>
                   </div>
@@ -58,15 +58,15 @@ export const AdditionalCertifications: React.FC = () => {
                 </div>
 
                 {/* Footer issue year & quick preview indicator */}
-                <div className="flex items-center justify-between border-t border-[#2A2A2A]/40 pt-3 mt-4 text-[10px] text-[#A8A8A8]/80 font-mono select-none">
+                <div className="flex items-center justify-between border-t border-[#2A2A2A] pt-3 mt-4 text-[10px] text-[#A8A8A8] font-mono select-none">
                   <div className="flex items-center gap-1">
-                    <Calendar className="w-3 h-3 text-[#DC2626]/80" />
+                    <Calendar className="w-3 h-3 text-[#EF4444]" />
                     <span>{cert.year}</span>
                   </div>
                   
-                  <span className="flex items-center gap-1 text-[#DC2626] font-semibold hover:text-[#EF4444] transition-colors">
+                  <span className="flex items-center gap-1 text-[#EF4444] font-semibold">
                     <Eye className="w-3.5 h-3.5" />
-                    <span>Preview</span>
+                    <span>Credential</span>
                   </span>
                 </div>
               </Card>

@@ -1,22 +1,26 @@
 import React from "react";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { scrollToSection } from "@/lib/scrollToSection";
+import { contactDetails } from "@/data/socials";
 
-const logoImg = "/static/logo.png";
+const logoImg = "/assets/logo.png";
 
 export const Footer: React.FC = () => {
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
     e.preventDefault();
     scrollToSection(id);
   };
 
   const footerLinks = [
+    { label: "Home", id: "hero" },
     { label: "About", id: "about" },
-    { label: "Experience", id: "experience" },
     { label: "Skills", id: "skills" },
     { label: "Projects", id: "projects" },
-    { label: "Publications", id: "publications" },
-    { label: "Certifications", id: "certifications" },
+    { label: "Experience", id: "experience" },
+    { label: "Education", id: "education" },
     { label: "Contact", id: "contact" },
   ];
 
@@ -29,68 +33,66 @@ export const Footer: React.FC = () => {
     },
     {
       label: "LinkedIn",
-      href: "https://https://linkedin.com/in/karthikeyan-cfsd",
+      href: "https://linkedin.com/in/karthikeyan-cfsd",
       icon: <Linkedin className="w-4 h-4" />,
       ariaLabel: "LinkedIn Profile",
     },
     {
       label: "Email",
-      href: "mailto:karthikeyan610204@gmail.com",
+      href: `mailto:${contactDetails.email}`,
       icon: <Mail className="w-4 h-4" />,
       ariaLabel: "Send Email",
     },
   ];
 
   return (
-    <footer className="relative border-t border-[#1E1E1E] bg-[#0D0D0D] overflow-hidden">
+    <footer className="relative bg-[#050505] border-t border-[#2A2A2A] w-full overflow-hidden">
+      <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#DC2626]/40 to-transparent" />
 
-      {/* Subtle top gradient glow */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#DC2626]/30 to-transparent pointer-events-none" />
-
-      {/* ── Main 3-column section ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-16 pt-12 sm:pt-14 pb-10 sm:pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 md:gap-8">
-
-          {/* ── Column 1: Logo + tagline ── */}
-          <div className="flex flex-col items-center md:items-start gap-4">
+      <div className="container-shell px-4 sm:px-6 md:px-12 lg:px-16 pt-12 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Column 1: Identity */}
+          <div className="flex flex-col items-center md:items-start gap-3.5">
             <a
               href="#hero"
               onClick={(e) => handleLinkClick(e, "hero")}
               data-cursor="pointer"
-              className="group flex items-center gap-2.5 outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626] rounded-md p-1 -ml-1"
+              className="group flex items-center gap-2.5 outline-none focus-visible:ring-1 focus-visible:ring-[#EF4444] rounded-md p-1 -ml-1"
               aria-label="Scroll to top"
             >
               <img
                 src={logoImg}
-                alt="CK Logo"
+                alt="KC Logo"
                 draggable={false}
-              className="w-9 h-9 object-contain transition-transform duration-300 group-hover:scale-110"
+                className="w-8 h-8 object-contain transition-transform duration-200 group-hover:scale-105"
               />
+              <span className="font-heading font-bold text-lg text-[#F8F8F8]">
+                KC<span className="text-[#DC2626]">.</span>
+              </span>
             </a>
 
             <div className="flex flex-col items-center md:items-start gap-1">
-              <span className="text-[#F0F0F0] font-semibold text-sm tracking-wide">
-                Karthikeyan C
+              <span className="text-[#F8F8F8] font-semibold text-sm tracking-wide">
+                Karthikeyan C.
               </span>
-              <span className="text-[#888888] text-xs font-mono tracking-widest uppercase">
-                Full-Stack Developer
+              <span className="text-[#EF4444] text-xs font-mono tracking-wider uppercase">
+                Full Stack Developer | Data Analyst
               </span>
             </div>
 
-            <p className="text-[#666666] text-[11px] leading-relaxed font-sans text-center md:text-left max-w-[200px]">
-              Building robust web experiences with modern technologies.
+            <p className="text-[#A8A8A8] text-xs leading-relaxed font-sans text-center md:text-left max-w-[260px]">
+              Building Applications. Analyzing Data. Delivering Solutions.
             </p>
           </div>
 
-          {/* ── Column 2: Navigation links ── */}
-          <div className="flex flex-col items-center md:items-start gap-4">
-            <h3 className="text-[#D0D0D0] text-xs font-semibold tracking-[0.2em] uppercase font-mono">
+          {/* Column 2: Navigation */}
+          <div className="flex flex-col items-center md:items-start gap-3.5">
+            <h3 className="text-[#F8F8F8] text-xs font-semibold tracking-[0.2em] uppercase font-mono">
               Navigation
             </h3>
-            {/* Two-column link grid */}
             <nav
               aria-label="Footer Navigation"
-              className="grid grid-cols-2 gap-x-8 gap-y-2.5 w-full max-w-[260px]"
+              className="grid grid-cols-2 gap-x-8 gap-y-2 w-full max-w-[260px]"
             >
               {footerLinks.map((link) => (
                 <a
@@ -98,27 +100,25 @@ export const Footer: React.FC = () => {
                   href={`#${link.id}`}
                   onClick={(e) => handleLinkClick(e, link.id)}
                   data-cursor="pointer"
-                  className="group flex items-center gap-1.5 text-[#888888] hover:text-[#F0F0F0] transition-colors duration-200 outline-none focus-visible:text-[#DC2626] text-xs font-medium tracking-wide"
+                  className="group flex items-center gap-1.5 text-[#A8A8A8] hover:text-[#F8F8F8] transition-colors duration-200 outline-none focus-visible:text-[#EF4444] text-xs font-medium"
                 >
-                  {/* Red dot indicator */}
-                  <span className="w-1 h-1 rounded-full bg-[#DC2626]/40 group-hover:bg-[#DC2626] transition-colors duration-200 shrink-0" />
+                  <span className="w-1 h-1 rounded-full bg-[#DC2626]/50 group-hover:bg-[#EF4444] transition-colors shrink-0" />
                   {link.label}
                 </a>
               ))}
             </nav>
           </div>
 
-          {/* ── Column 3: Let's Connect ── */}
-          <div className="flex flex-col items-center md:items-start gap-4">
-            <h3 className="text-[#D0D0D0] text-xs font-semibold tracking-[0.2em] uppercase font-mono">
-              Let's Connect
+          {/* Column 3: Connect */}
+          <div className="flex flex-col items-center md:items-start gap-3.5">
+            <h3 className="text-[#F8F8F8] text-xs font-semibold tracking-[0.2em] uppercase font-mono">
+              Connect
             </h3>
-            <p className="text-[#666666] text-[11px] leading-relaxed font-sans text-center md:text-left">
-              Open to opportunities, collaborations, and conversations.
+            <p className="text-[#A8A8A8] text-xs leading-relaxed font-sans text-center md:text-left">
+              Open to Full Stack Developer and Data Analyst opportunities.
             </p>
 
-            {/* Social icons with labels */}
-            <div className="flex flex-col gap-2.5 w-full">
+            <div className="flex flex-col gap-2.5 w-full items-center md:items-start">
               {socials.map(({ label, href, icon, ariaLabel }) => (
                 <a
                   key={label}
@@ -127,34 +127,31 @@ export const Footer: React.FC = () => {
                   rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
                   aria-label={ariaLabel}
                   data-cursor="pointer"
-                  className="group flex items-center gap-3 w-fit outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626] rounded-md"
+                  className="group flex items-center gap-3 w-fit outline-none focus-visible:ring-1 focus-visible:ring-[#EF4444] rounded-md"
                 >
-                  <span className="w-8 h-8 flex items-center justify-center border border-[#2A2A2A] rounded-full text-[#888888] group-hover:text-[#F0F0F0] group-hover:border-[#DC2626] group-hover:bg-[#DC2626]/10 group-hover:scale-110 transition-all duration-250">
+                  <span className="w-8 h-8 flex items-center justify-center border border-[#2A2A2A] rounded-lg text-[#A8A8A8] group-hover:text-[#EF4444] group-hover:border-[#DC2626] group-hover:bg-[#DC2626]/10 transition-all duration-200">
                     {icon}
                   </span>
-                  <span className="text-[#888888] group-hover:text-[#F0F0F0] text-xs font-medium tracking-wide transition-colors duration-200">
+                  <span className="text-[#A8A8A8] group-hover:text-[#F8F8F8] text-xs font-medium transition-colors duration-200">
                     {label}
                   </span>
                 </a>
               ))}
             </div>
           </div>
-
         </div>
       </div>
 
-      {/* ── Bottom copyright bar ── */}
-      <div className="border-t border-[#1A1A1A] max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-16 py-5">
+      <div className="border-t border-[#2A2A2A] container-shell px-4 sm:px-6 md:px-12 lg:px-16 py-5">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-          <p className="text-[#707070] text-[11px] font-sans">
+          <p className="text-[#A8A8A8] text-xs font-sans">
             &copy; {new Date().getFullYear()} Karthikeyan C. All Rights Reserved.
           </p>
-          <p className="text-[#4A4A4A] text-[11px] font-sans">
-            Designed &amp; Developed by Karthikeyan C.&nbsp;&nbsp;·&nbsp;&nbsp;Built with React + TypeScript + Tailwind
+          <p className="text-[#A8A8A8]/80 text-xs font-sans">
+            Designed with curiosity. Built with purpose.
           </p>
         </div>
       </div>
-
     </footer>
   );
 };

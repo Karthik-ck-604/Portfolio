@@ -37,7 +37,7 @@ export const contactDetails: ContactDetails = {
   email: "karthikeyan610204@gmail.com",
   phone: "+91 9000000000", // Generic placeholder matching user request location
   location: "Coimbatore, Tamil Nadu, India",
-  availability: "Available for Internships & Full-Time Roles (2026 Grad)"
+  availability: "Open to Full Stack Developer & Data Analyst Roles (2026)"
 };
 
 export const githubProfile = {
@@ -45,7 +45,7 @@ export const githubProfile = {
   totalRepos: 18,
   featuredReposCount: 5,
   technologiesCount: 14,
-  contributionSummary: "Active contributor to open-source tools and student-lead web products. Focused on writing modular JavaScript, robust Java microservices, and implementing automated testing pipelines.",
+  contributionSummary: "Modular JS apps, Java microservices, and automated testing.",
   pinnedRepos: [
     {
       name: "Meet-IQ",

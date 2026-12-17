@@ -103,7 +103,7 @@ export const ScrollProgressButton: React.FC = () => {
           onClick={handleScrollToTop}
           data-cursor="pointer"
           aria-label="Scroll to top of page"
-          className="fixed bottom-6 right-6 z-50 p-0 bg-transparent border-0 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-full group"
+          className="fixed bottom-6 right-6 z-50 p-0 bg-transparent border-0 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#EF4444] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-full group"
         >
           {/* Outer wrapper — transparent, no background box */}
           <div className="relative flex items-center justify-center w-[52px] h-[52px] transition-transform duration-250 ease-out group-hover:scale-[1.08]">
@@ -122,7 +122,7 @@ export const ScrollProgressButton: React.FC = () => {
                 cy={CENTER}
                 r={RADIUS}
                 fill="none"
-                stroke="rgba(220, 38, 38, 0.18)"
+                stroke="rgba(220, 38, 38, 0.2)"
                 strokeWidth={STROKE_WIDTH}
               />
 

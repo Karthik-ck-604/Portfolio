@@ -671,7 +671,7 @@ export const CursorGlow: React.FC = () => {
               scale: resolvedCursorType === "zoom-in" ? 1 : 0,
             }}
             transition={centerGlyphTransition}
-            className="absolute text-[11px] font-bold font-mono text-[#DC2626] pointer-events-none select-none"
+            className="absolute text-[11px] font-bold font-mono text-[#EF4444] pointer-events-none select-none"
           >
             +
           </motion.span>
@@ -683,7 +683,7 @@ export const CursorGlow: React.FC = () => {
               scale: resolvedCursorType === "zoom-out" ? 1 : 0,
             }}
             transition={centerGlyphTransition}
-            className="absolute text-[11px] font-bold font-mono text-[#DC2626] pointer-events-none select-none"
+            className="absolute text-[11px] font-bold font-mono text-[#EF4444] pointer-events-none select-none"
           >
             -
           </motion.span>

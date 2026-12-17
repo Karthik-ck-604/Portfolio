@@ -99,7 +99,7 @@
 
   /* Custom outline styling for keyboard focus indicators */
   :focus-visible {
-    outline: 2px solid #DC2626;
+    outline: 2px solid #EF4444;
     outline-offset: 2px;
   }
 }
@@ -108,22 +108,6 @@
 .cursor-none,
 .cursor-none * {
   cursor: none !important;
-}
-
-/* Disable text selection globally and suppress touch callout on mobile/touch devices */
-* {
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-}
-
-#contact .contact-form input,
-#contact .contact-form textarea,
-#contact .contact-form select,
-#contact .contact-form [contenteditable="true"] {
-  user-select: text !important;
-  -webkit-user-select: text !important;
-  -webkit-touch-callout: default !important;
 }
 
 /* Casual asset-protection deterrents only: DevTools and the Network tab can still access assets. */
@@ -143,6 +127,68 @@ img,
   animation: live-status-pulse 1.5s ease-in-out infinite;
 }
 
+@utility container-shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 1536px) {
+  .container-shell {
+    max-width: 92rem;
+  }
+}
+
+@media (min-width: 2200px) {
+  .container-shell {
+    max-width: 112rem;
+  }
+}
+
+@media (min-width: 3200px) {
+  .container-shell {
+    max-width: 136rem;
+  }
+}
+
+@keyframes marquee-left {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes slow-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 42s linear infinite;
+}
+
+.animate-slow-spin {
+  animation: slow-spin 42s linear infinite;
+}
+
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .live-status-dot { animation: none; }
+  .live-status-dot,
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-slow-spin {
+    animation: none !important;
+  }
 }

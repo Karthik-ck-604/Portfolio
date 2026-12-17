@@ -10,10 +10,10 @@ export const TechChip: React.FC<TechChipProps> = ({ label, featured = false }) =
   return (
     <span
       className={cn(
-        "inline-flex items-center justify-center h-8 px-4 rounded-full text-xs font-semibold font-sans tracking-wide transition-all duration-300 select-none border",
+        "inline-flex items-center justify-center h-7 px-3 rounded-md text-xs font-medium font-mono tracking-tight transition-colors duration-200 select-none border",
         featured
-          ? "border-[#DC2626] bg-[rgba(220,38,38,0.05)] text-[#F8F8F8]"
-          : "border-[#2A2A2A] bg-[#0F0F0F] text-[#A8A8A8] hover:border-[#DC2626] hover:text-[#F8F8F8]"
+          ? "border-[#DC2626]/50 bg-[rgba(220,38,38,0.08)] text-[#EF4444]"
+          : "border-[#2A2A2A] bg-[#0F0F0F] text-[#E2E2E2] hover:border-[#DC2626]/50 hover:text-[#F8F8F8]"
       )}
     >
       {label}

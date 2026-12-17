@@ -11,9 +11,9 @@ export const Badge: React.FC<BadgeProps> = ({ children, className, variant = "pr
   return (
     <span
       className={cn(
-        "inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest border font-sans select-none",
+        "inline-flex items-center justify-center px-2.5 py-0.5 rounded-md text-[11px] font-semibold uppercase tracking-wider border font-mono select-none",
         variant === "primary"
-          ? "border-[#DC2626] bg-[rgba(220,38,38,0.1)] text-[#F8F8F8]"
+          ? "border-[#DC2626]/40 bg-[rgba(220,38,38,0.1)] text-[#EF4444]"
           : "border-[#2A2A2A] bg-[#0F0F0F] text-[#A8A8A8]",
         className
       )}

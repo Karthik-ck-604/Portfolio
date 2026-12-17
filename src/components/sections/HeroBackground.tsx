@@ -107,17 +107,17 @@ export const HeroBackground: React.FC = () => {
 
       // Bottom right ambient soft light
       ctx.beginPath();
-      const radialCrimson = ctx.createRadialGradient(width * 0.8, height * 0.8, 0, width * 0.8, height * 0.8, 300);
-      radialCrimson.addColorStop(0, "rgba(220, 38, 38, 0.03)");
-      radialCrimson.addColorStop(1, "rgba(0, 0, 0, 0)");
-      ctx.fillStyle = radialCrimson;
+      const radialCyan = ctx.createRadialGradient(width * 0.8, height * 0.8, 0, width * 0.8, height * 0.8, 300);
+      radialCyan.addColorStop(0, "rgba(220, 38, 38, 0.035)");
+      radialCyan.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = radialCyan;
       ctx.arc(width * 0.8, height * 0.8, 300, 0, Math.PI * 2);
       ctx.fill();
 
       // Top left accent ambient glow
       ctx.beginPath();
       const radialGlow = ctx.createRadialGradient(width * 0.1, height * 0.1, 0, width * 0.1, height * 0.1, 400);
-      radialGlow.addColorStop(0, "rgba(220, 38, 38, 0.02)");
+      radialGlow.addColorStop(0, "rgba(220, 38, 38, 0.025)");
       radialGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = radialGlow;
       ctx.arc(width * 0.1, height * 0.1, 400, 0, Math.PI * 2);

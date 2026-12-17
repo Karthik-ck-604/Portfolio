@@ -1,7 +1,17 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { Mail, MapPin, Calendar, CheckCircle2, ArrowRight, Github, Linkedin, HelpCircle, Copy, Check } from "lucide-react";
+import {
+  Mail,
+  MapPin,
+  Calendar,
+  CheckCircle2,
+  ArrowRight,
+  Github,
+  Linkedin,
+  Copy,
+  Check,
+} from "lucide-react";
 import { contactDetails, socialLinks } from "@/data/socials";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Card } from "@/components/common/Card";
@@ -13,7 +23,8 @@ const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
   subject: z.string().min(5, "Subject must be at least 5 characters"),
-  message: z.string().min(10, "Message must be at least 10 characters")
+  message: z.string().min(10, "Message must be at least 10 characters"),
+  website: z.string().optional(), // Honeypot spam protection
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -22,7 +33,7 @@ const contactApiUrl = import.meta.env.VITE_CONTACT_API_URL || "/api/contact";
 export const Contact: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [submitError, setSubmitError] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [emailCopied, setEmailCopied] = useState(false);
 
   useEffect(() => {
@@ -46,34 +57,46 @@ export const Contact: React.FC = () => {
     register,
     handleSubmit,
     formState: { errors },
-    reset
+    reset,
   } = useForm<ContactFormData>({
-    mode: "onTouched"
+    mode: "onTouched",
   });
 
   const onSubmit = async (data: ContactFormData) => {
-    // Validate using Zod schema as safety wrapper
+    // Honeypot spam check: abort if automated bot populated hidden field
+    if (data.website && data.website.trim().length > 0) {
+      return;
+    }
+
     const validationResult = contactSchema.safeParse(data);
     if (!validationResult.success) return;
 
     setIsSubmitting(true);
-    setSubmitError(false);
+    setSubmitError(null);
 
     try {
+      const { website: _honeypot, ...payload } = data;
       const response = await fetch(contactApiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
+        body: JSON.stringify(payload),
       });
       const result = await response.json().catch(() => null);
 
-      if (!response.ok || !result?.success) throw new Error("Contact form submission failed");
+      if (!response.ok || !result?.success) {
+        throw new Error(
+          result?.error || "Unable to send message right now."
+        );
+      }
 
       setIsSuccess(true);
       reset();
     } catch (error) {
-      console.error("Contact form submission failed:", error);
-      setSubmitError(true);
+      const msg =
+        error instanceof Error
+          ? error.message
+          : "Unable to send message right now.";
+      setSubmitError(msg);
     } finally {
       setIsSubmitting(false);
     }
@@ -82,95 +105,83 @@ export const Contact: React.FC = () => {
   return (
     <section
       id="contact"
-      className="relative py-20 sm:py-24 md:py-32 px-4 sm:px-6 md:px-12 lg:px-16 bg-[#050505] overflow-hidden"
+      className="relative py-20 sm:py-24 md:py-28 px-4 sm:px-6 md:px-12 lg:px-16 bg-[#050505] overflow-hidden"
     >
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#DC2626]/2 blur-[100px] rounded-full pointer-events-none" />
-
-      <div className="relative w-full max-w-7xl mx-auto z-10">
-        
-        {/* Section Header */}
+      <div className="relative container-shell z-10">
         <SectionHeading
           eyebrow="Connect"
-          title="Let's build something together"
-          subtitle="Open to professional internships, full-time developer opportunities, and research collaborations."
+          title="Let's Build Something Meaningful."
+          subtitle="I'm always interested in connecting with professionals, exploring opportunities, and collaborating on software development and data analytics projects."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-start mt-12 sm:mt-16 md:mt-24">
-          
-          {/* Left Column: Contact details details */}
-          <div className="lg:col-span-5 flex flex-col gap-8 text-left">
-            <p className="text-sm sm:text-base text-[#A8A8A8] leading-relaxed">
-              If you have an opening for a Full Stack Developer, need assistance building a MERN or Spring Boot product, or want to collaborate on research, reach out via the form or email!
-            </p>
-
-            <div className="flex flex-col gap-5 border-t border-[#2A2A2A]/60 pt-6 sm:pt-8 font-sans text-sm text-[#A8A8A8] select-none">
-              
-              {/* Email */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mt-10 md:mt-14">
+          {/* Left: Contact details */}
+          <div className="lg:col-span-5 flex flex-col gap-6 text-left">
+            <div className="flex flex-col gap-4 font-sans text-sm text-[#A8A8A8] select-none">
               <div className="flex items-start gap-3.5">
-                <div className="min-w-11 h-11 w-11 rounded-lg bg-[#0F0F0F] border border-[#2A2A2A] flex items-center justify-center text-[#DC2626] shrink-0">
+                <div className="min-w-11 h-11 w-11 rounded-lg bg-[#161616] border border-[#2A2A2A] flex items-center justify-center text-[#EF4444] shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[9px] uppercase tracking-wider text-[#A8A8A8]/60">Email Address</span>
-                  <div className="flex items-center gap-2">
-                    <a href={`mailto:${contactDetails.email}`} data-cursor="pointer" className="text-[#F8F8F8] hover:text-[#DC2626] transition-colors outline-none">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#A8A8A8]">
+                    Email Address
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <a
+                      href={`mailto:${contactDetails.email}`}
+                      data-cursor="pointer"
+                      className="text-[#F8F8F8] hover:text-[#EF4444] transition-colors outline-none"
+                    >
                       {contactDetails.email}
                     </a>
                     <button
                       onClick={handleCopyEmail}
                       data-cursor="pointer"
-                      className="min-w-11 h-11 w-11 p-2 text-[#A8A8A8] hover:text-white hover:bg-[#2A2A2A]/40 rounded transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626] relative group flex items-center justify-center"
+                      className="min-w-9 h-9 w-9 p-2 text-[#A8A8A8] hover:text-[#F8F8F8] hover:bg-[#161616] rounded-lg transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#EF4444] relative flex items-center justify-center cursor-pointer"
                       aria-label="Copy email address"
-                      title="Copy email to clipboard"
+                      title="Copy email"
                     >
-                      {emailCopied ? <Check className="w-3.5 h-3.5 text-[#22C55E]" /> : <Copy className="w-3.5 h-3.5" />}
-                      
-                      {/* Tooltip */}
-                      {emailCopied && (
-                        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 bg-[#161616] border border-[#2A2A2A] text-[9px] text-[#F8F8F8] px-1.5 py-0.5 rounded shadow-lg pointer-events-none select-none z-30 whitespace-nowrap animate-in fade-in zoom-in duration-200">
-                          Copied!
-                        </div>
+                      {emailCopied ? (
+                        <Check className="w-3.5 h-3.5 text-[#22C55E]" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
                       )}
                     </button>
                   </div>
                 </div>
               </div>
 
-              {/* Location */}
               <div className="flex items-start gap-3.5">
-                <div className="min-w-11 h-11 w-11 rounded-lg bg-[#0F0F0F] border border-[#2A2A2A] flex items-center justify-center text-[#DC2626] shrink-0">
+                <div className="min-w-11 h-11 w-11 rounded-lg bg-[#161616] border border-[#2A2A2A] flex items-center justify-center text-[#EF4444] shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[9px] uppercase tracking-wider text-[#A8A8A8]/60">Current Location</span>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#A8A8A8]">
+                    Location
+                  </span>
                   <span className="text-[#F8F8F8]">{contactDetails.location}</span>
                 </div>
               </div>
 
-              {/* Availability */}
               <div className="flex items-start gap-3.5">
-                <div className="min-w-11 h-11 w-11 rounded-lg bg-[#0F0F0F] border border-[#2A2A2A] flex items-center justify-center text-[#DC2626] shrink-0">
+                <div className="min-w-11 h-11 w-11 rounded-lg bg-[#161616] border border-[#2A2A2A] flex items-center justify-center text-[#EF4444] shrink-0">
                   <Calendar className="w-4 h-4" />
                 </div>
                 <div className="flex flex-col">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[9px] uppercase tracking-wider text-[#A8A8A8]/60">Availability Status</span>
-                    <span title="Current employment search status" data-cursor="help" className="inline-flex items-center">
-                      <HelpCircle className="w-3.5 h-3.5 text-[#A8A8A8]/60 cursor-help" />
-                    </span>
-                  </div>
-                  <span className="text-[#F8F8F8] font-semibold">{contactDetails.availability}</span>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#A8A8A8]">
+                    Availability
+                  </span>
+                  <span className="text-[#F8F8F8] font-medium">
+                    {contactDetails.availability}
+                  </span>
                 </div>
               </div>
-
             </div>
 
-            {/* Social profiles linking */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-4">
+            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#2A2A2A]">
               {socialLinks.map((link) => {
-                const Icon = link.name === "GitHub" ? Github : link.name === "LinkedIn" ? Linkedin : Mail;
                 if (link.name === "Email") return null;
+                const Icon = link.name === "GitHub" ? Github : Linkedin;
                 return (
                   <Button
                     key={link.name}
@@ -179,7 +190,8 @@ export const Contact: React.FC = () => {
                     rel="noopener noreferrer"
                     variant="secondary"
                     size="sm"
-                    icon={<Icon className="w-3.5 h-3.5" />}
+                    icon={<Icon className="w-4 h-4" />}
+                    iconPosition="left"
                     ariaLabel={link.tooltip}
                   >
                     {link.name}
@@ -189,56 +201,83 @@ export const Contact: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Form submissions */}
+          {/* Right: Form */}
           <div className="lg:col-span-7">
-            <Card hoverGlow={false} borderAccentOnHover={false} translateOnHover={false} className="p-5 sm:p-6 md:p-8">
+            <Card
+              hoverGlow={false}
+              borderAccentOnHover={false}
+              translateOnHover={false}
+              className="p-6 sm:p-8"
+            >
               {isSuccess ? (
-                // Success State Notification
-                <div role="alert" className="flex flex-col items-center justify-center text-center py-10 select-none">
-                  <div className="w-16 h-16 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/20 flex items-center justify-center mb-6">
-                    <CheckCircle2 className="w-8 h-8 text-[#22C55E]" />
+                <div
+                  role="alert"
+                  className="flex flex-col items-center justify-center text-center py-10"
+                >
+                  <div className="w-14 h-14 rounded-full bg-[#DC2626]/10 border border-[#DC2626]/30 flex items-center justify-center mb-5">
+                    <CheckCircle2 className="w-7 h-7 text-[#EF4444]" />
                   </div>
-                  <h3 className="text-xl font-heading font-bold text-[#F8F8F8] mb-2">Message sent!</h3>
+                  <h3 className="text-xl font-heading font-bold text-[#F8F8F8] mb-2">
+                    Message sent!
+                  </h3>
                   <p className="text-sm text-[#A8A8A8] max-w-sm leading-relaxed mb-6">
-                    I'll get back to you soon.
+                    Thank you for reaching out. I will get back to you soon.
                   </p>
                   <Button
                     onClick={() => setIsSuccess(false)}
                     variant="secondary"
                     size="sm"
-                    ariaLabel="Reset contact form"
+                    ariaLabel="Send another message"
                   >
                     Send Another Message
                   </Button>
                 </div>
               ) : (
-                // Contact Form Element
-                <form onSubmit={handleSubmit(onSubmit)} className="contact-form flex flex-col gap-6" noValidate>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                <form
+                  onSubmit={handleSubmit(onSubmit)}
+                  className="contact-form flex flex-col gap-5"
+                  noValidate
+                >
+                  {/* Honeypot field hidden from users for spam protection */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="website">Website</label>
+                    <input
+                      id="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      {...register("website")}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                     <Input
                       id="name"
-                      label="Full Name"
+                      label="Name"
                       type="text"
-                      placeholder="Your full name"
+                      placeholder="Your name"
                       error={errors.name?.message}
                       {...register("name", {
                         required: "Name is required",
-                        minLength: { value: 2, message: "Name must be at least 2 characters" }
+                        minLength: {
+                          value: 2,
+                          message: "Name must be at least 2 characters",
+                        },
                       })}
                       disabled={isSubmitting}
                     />
                     <Input
                       id="email"
-                      label="Email Address"
+                      label="Email"
                       type="email"
-                      placeholder="youremail@example.com"
+                      placeholder="you@example.com"
                       error={errors.email?.message}
                       {...register("email", {
                         required: "Email is required",
                         pattern: {
                           value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                          message: "Please enter a valid email address"
-                        }
+                          message: "Please enter a valid email address",
+                        },
                       })}
                       disabled={isSubmitting}
                     />
@@ -248,35 +287,41 @@ export const Contact: React.FC = () => {
                     id="subject"
                     label="Subject"
                     type="text"
-                    placeholder="e.g. Full Stack Developer Opening"
+                    placeholder="Full Stack Developer / Data Analyst Opportunity"
                     error={errors.subject?.message}
                     {...register("subject", {
                       required: "Subject is required",
-                      minLength: { value: 5, message: "Subject must be at least 5 characters" }
+                      minLength: {
+                        value: 5,
+                        message: "Subject must be at least 5 characters",
+                      },
                     })}
                     disabled={isSubmitting}
                   />
 
                   <TextArea
                     id="message"
-                    label="Message Description"
-                    placeholder="e.g. Hi Karthik, I viewed your portfolio and..."
+                    label="Message"
+                    placeholder="Share details about your role, project, or collaboration..."
                     error={errors.message?.message}
                     {...register("message", {
                       required: "Message is required",
-                      minLength: { value: 10, message: "Message must be at least 10 characters" }
+                      minLength: {
+                        value: 10,
+                        message: "Message must be at least 10 characters",
+                      },
                     })}
                     disabled={isSubmitting}
                   />
 
-                  <div className="flex justify-end pt-2">
+                  <div className="flex justify-end pt-1">
                     <Button
                       type="submit"
                       variant="primary"
                       size="md"
                       loading={isSubmitting}
                       icon={<ArrowRight className="w-4 h-4" />}
-                      ariaLabel="Submit contact form details"
+                      ariaLabel="Send message"
                       className="w-full sm:w-auto"
                     >
                       {isSubmitting ? "Sending..." : "Send Message"}
@@ -284,15 +329,24 @@ export const Contact: React.FC = () => {
                   </div>
 
                   {submitError && (
-                    <p role="alert" className="text-sm text-[#EF4444] text-center sm:text-right">
-                      Something went wrong. Please email me directly at <a href="mailto:karthikeyan610204@gmail.com" className="underline hover:text-[#F8F8F8]">karthikeyan610204@gmail.com</a>.
+                    <p
+                      role="alert"
+                      className="text-xs sm:text-sm text-amber-300 text-center sm:text-right"
+                    >
+                      {submitError} Please email directly at{" "}
+                      <a
+                        href={`mailto:${contactDetails.email}`}
+                        className="underline hover:text-[#F8F8F8]"
+                      >
+                        {contactDetails.email}
+                      </a>
+                      .
                     </p>
                   )}
                 </form>
               )}
             </Card>
           </div>
-
         </div>
       </div>
     </section>
