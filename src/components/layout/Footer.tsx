@@ -62,13 +62,10 @@ export const Footer: React.FC = () => {
             >
               <img
                 src={logoImg}
-                alt="KC Logo"
+                alt="CK Logo"
                 draggable={false}
-                className="w-8 h-8 object-contain transition-transform duration-200 group-hover:scale-105"
+                className="w-9 h-9 object-contain transition-transform duration-200 group-hover:scale-105"
               />
-              <span className="font-heading font-bold text-lg text-[#F8F8F8]">
-                KC<span className="text-[#DC2626]">.</span>
-              </span>
             </a>
 
             <div className="flex flex-col items-center md:items-start gap-1">
